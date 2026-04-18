@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>La Zone — Menu A4</title>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body {
+    font-family: 'Kalam', cursive;
+    color: #f4efe4;
+    background: #111 url('menu-bg.png') center/cover no-repeat;
+    position: relative;
+    overflow: hidden;
+  }
+  .page {
+    position: absolute;
+    inset: 0;
+    padding: 10mm 16mm 44mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Header ---------- */
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5mm;
+    margin-bottom: 3mm;
+  }
+  .logo {
+    width: 28mm;
+    height: 28mm;
+    object-fit: contain;
+    filter: drop-shadow(0 1.5mm 2.5mm rgba(0,0,0,0.7));
+  }
+  .subtitle {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 5mm;
+    color: #e88a1a;
+    letter-spacing: 1mm;
+    margin-top: 1mm;
+    text-shadow: 0 0 0.8mm rgba(232,138,26,0.3);
+  }
+  .divider {
+    width: 60mm;
+    height: 0.3mm;
+    background: rgba(255,255,255,0.3);
+    margin: 2mm auto 0;
+    border-radius: 2mm;
+  }
+
+  /* ---------- Menu ---------- */
+  .menu {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3mm 0;
+    overflow: hidden;
+  }
+  .row { display: grid; gap: 6mm; }
+  .row.r2 { grid-template-columns: 1fr 1fr; }
+  .row.r3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .section h2 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 4.8mm;
+    color: #e88a1a;
+    letter-spacing: 0.4mm;
+    margin-bottom: 1.5mm;
+    display: flex;
+    align-items: center;
+    gap: 1.5mm;
+    text-shadow: 0 0 0.6mm rgba(232,138,26,0.3);
+  }
+  .section h2::after {
+    content: "";
+    flex: 1;
+    height: 0.25mm;
+    background: rgba(232,138,26,0.4);
+    margin-left: 1.5mm;
+  }
+  .pain-maison {
+    font-family: 'Caveat', cursive;
+    font-size: 3.8mm;
+    color: #e88a1a;
+    opacity: 0.8;
+    letter-spacing: 0;
+    margin-left: 1.5mm;
+    font-weight: 700;
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    padding: 0.6mm 0;
+    line-height: 1.15;
+  }
+  .item .line {
+    display: flex;
+    align-items: baseline;
+    font-family: 'Kalam', cursive;
+    font-size: 3.3mm;
+    font-weight: 700;
+    color: #f4efe4;
+  }
+  .item .line .dots {
+    flex: 1;
+    border-bottom: 0.2mm dotted rgba(244,239,228,0.35);
+    margin: 0 1mm;
+    transform: translateY(-0.8mm);
+  }
+  .item .line .price {
+    color: #fff;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .item .desc {
+    font-family: 'Kalam', cursive;
+    font-size: 2.5mm;
+    color: rgba(244,239,228,0.55);
+    font-style: italic;
+    font-weight: 400;
+    margin-top: -0.3mm;
+    line-height: 1.1;
+  }
+
+  /* supplements grid, no desc */
+  .supp { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4mm; }
+  .supp .item { padding: 0.3mm 0; }
+  .supp .item .line { font-size: 3.1mm; }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    position: absolute;
+    left: 16mm;
+    right: 16mm;
+    bottom: 10mm;
+    display: grid;
+    grid-template-columns: 24mm 1fr;
+    gap: 5mm;
+    align-items: center;
+    padding-top: 3mm;
+    border-top: 0.3mm dashed rgba(255,255,255,0.25);
+  }
+  .qr {
+    width: 24mm;
+    height: 24mm;
+    background: #fff;
+    padding: 1.2mm;
+    border-radius: 1.5mm;
+    box-shadow: 0 1.5mm 3mm rgba(0,0,0,0.5);
+  }
+  .qr img { width: 100%; height: 100%; display: block; }
+  .contact { display: flex; flex-direction: column; gap: 0.8mm; }
+  .contact .scan {
+    font-family: 'Caveat', cursive;
+    font-size: 4.6mm;
+    color: #e88a1a;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .contact .row-line {
+    font-family: 'Kalam', cursive;
+    font-size: 3mm;
+    color: #f4efe4;
+    line-height: 1.15;
+  }
+  .contact .socials {
+    font-family: 'Kalam', cursive;
+    font-size: 2.5mm;
+    color: rgba(244,239,228,0.65);
+    letter-spacing: 0.2mm;
+    line-height: 1.1;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <img class="logo" src="logo-nobg.png" alt="La Zone logo" />
+    <div class="subtitle">BIENVENUE 🔥</div>
+    <div class="divider"></div>
+  </header>
+
+  <main class="menu">
+
+    <!-- Row 1: Burgers | Box -->
+    <div class="row r2">
+      <section class="section">
+        <h2>🍔 Burgers <span class="pain-maison">pain maison</span></h2>
+        <div class="item">
+          <div class="line"><span>Classique</span><span class="dots"></span><span class="price">250 DA</span></div>
+          <span class="desc">Fromage fondu, salade, viande, chidar, tomate, sauce maison</span>
+        </div>
+        <div class="item">
+          <div class="line"><span>Chicken</span><span class="dots"></span><span class="price">300 DA</span></div>
+          <span class="desc">Fromage fondu, salade, chicken, chidar, tomate, sauce maison</span>
+        </div>
+        <div class="item">
+          <div class="line"><span>La Zone 🔥</span><span class="dots"></span><span class="price">500 DA</span></div>
+          <span class="desc">Double fromage, salade, double viande, gruyère, chidar, sauce maison</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>🥡 Box</h2>
+        <div class="item">
+          <div class="line"><span>Crevette 🦐</span><span class="dots"></span><span class="price">800 DA</span></div>
+          <span class="desc">Frites, crevette, chidar, sauce fromage</span>
+        </div>
+        <div class="item">
+          <div class="line"><span>Viande</span><span class="dots"></span><span class="price">450 DA</span></div>
+          <span class="desc">Frites, viande, chidar, sauce fromage</span>
+        </div>
+        <div class="item">
+          <div class="line"><span>Poulet Crispy</span><span class="dots"></span><span class="price">500 DA</span></div>
+          <span class="desc">Frites, poulet crispy, sauce fromage, chidar</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Row 2: Tacos -->
+    <section class="section" style="max-width:50%;">
+      <h2>🌮 Tacos</h2>
+      <div style="display:flex; justify-content:flex-end; font-family:'Kalam'; font-size:2.8mm; color:rgba(244,239,228,0.65); font-weight:700; margin-bottom:0.5mm;">
+        <span style="width:16mm; text-align:center;">M</span>
+        <span style="width:16mm; text-align:center;">L</span>
+        <span style="width:16mm; text-align:center;">XL</span>
+      </div>
+      <div class="item">
+        <div class="line"><span>Viande</span><span class="dots"></span><span class="price" style="display:flex;"><span style="width:16mm;text-align:center;">500 DA</span><span style="width:16mm;text-align:center;">700 DA</span><span style="width:16mm;text-align:center;">900 DA</span></span></div>
+      </div>
+      <div class="item">
+        <div class="line"><span>Chicken</span><span class="dots"></span><span class="price" style="display:flex;"><span style="width:16mm;text-align:center;">500 DA</span><span style="width:16mm;text-align:center;">700 DA</span><span style="width:16mm;text-align:center;">900 DA</span></span></div>
+      </div>
+      <div class="item">
+        <div class="line"><span>Mexicain 🌶️</span><span class="dots"></span><span class="price" style="display:flex;"><span style="width:16mm;text-align:center;">500 DA</span><span style="width:16mm;text-align:center;">700 DA</span><span style="width:16mm;text-align:center;">900 DA</span></span></div>
+      </div>
+    </section>
+
+    <!-- Row 3: Sandwichs full width -->
+    <section class="section">
+      <h2>🥪 Sandwichs <span class="pain-maison">pain maison</span></h2>
+      <div class="row r3">
+        <div>
+          <div class="item">
+            <div class="line"><span>Viande</span><span class="dots"></span><span class="price">300 DA</span></div>
+            <span class="desc">Fromage fondu, salade, tomate, frites, viande, chidar</span>
+          </div>
+          <div class="item">
+            <div class="line"><span>Chicken</span><span class="dots"></span><span class="price">300 DA</span></div>
+            <span class="desc">Fromage fondu, salade, tomate, frites, chicken, chidar</span>
+          </div>
+          <div class="item">
+            <div class="line"><span>Kebda</span><span class="dots"></span><span class="price">350 DA</span></div>
+            <span class="desc">Fromage fondu, salade, tomate, frites, kebda, chidar</span>
+          </div>
+          <div class="item">
+            <div class="line"><span>La Zone 🔥</span><span class="dots"></span><span class="price">450 DA</span></div>
+            <span class="desc">Double fromage, salade, frites, double viande, chidar, gruyère, œuf</span>
+          </div>
+        </div>
+        <div>
+          <div class="item">
+            <div class="line"><span>4 Fromages</span><span class="dots"></span><span class="price">450 DA</span></div>
+            <span class="desc">Fromage fondu, salade, frites, chidar, gruyère, camembert</span>
+          </div>
+          <div class="item">
+            <div class="line"><span>Crispy</span><span class="dots"></span><span class="price">350 DA</span></div>
+            <span class="desc">Fromage fondu, salade, frites, poulet crispy, sauce fromage</span>
+          </div>
+          <div class="item">
+            <div class="line"><span>Spicy Viande 🌶️</span><span class="dots"></span><span class="price">400 DA</span></div>
+            <span class="desc">Viande, hotdog, maïs, champignons, sauce fromage</span>
+          </div>
+        </div>
+        <div>
+          <div class="item">
+            <div class="line"><span>American</span><span class="dots"></span><span class="price">350 DA</span></div>
+            <span class="desc">Fromage fondu, salade, poulet, oignon caramélisé, BBQ, chidar</span>
+          </div>
+          <div class="item">
+            <div class="line"><span>Crevette 🦐</span><span class="dots"></span><span class="price">800 DA</span></div>
+            <span class="desc">Double fromage, salade, frites, crevette, double chidar, double gruyère</span>
+          </div>
+          <div class="item">
+            <div class="line"><span>Hot Dog</span><span class="dots"></span><span class="price">500 DA</span></div>
+            <span class="desc">Double fromage, salade, frites, hotdog, ketchup, chidar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 4: Boissons + Extras | Suppléments -->
+    <div class="row r2">
+      <section class="section">
+        <h2>🥤 Boissons &amp; Extras</h2>
+        <div class="supp">
+          <div class="item"><div class="line"><span>Canette</span><span class="dots"></span><span class="price">100 DA</span></div></div>
+          <div class="item"><div class="line"><span>Boisson 1L</span><span class="dots"></span><span class="price">150 DA</span></div></div>
+          <div class="item"><div class="line"><span>Bouteille mini</span><span class="dots"></span><span class="price">70 DA</span></div></div>
+          <div class="item"><div class="line"><span>Eau mini</span><span class="dots"></span><span class="price">30 DA</span></div></div>
+          <div class="item"><div class="line"><span>Frites 🍟</span><span class="dots"></span><span class="price">150 DA</span></div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>➕ Suppléments</h2>
+        <div class="supp">
+          <div class="item"><div class="line"><span>Œuf</span><span class="dots"></span><span class="price">50 DA</span></div></div>
+          <div class="item"><div class="line"><span>Gruyère</span><span class="dots"></span><span class="price">100 DA</span></div></div>
+          <div class="item"><div class="line"><span>Camembert</span><span class="dots"></span><span class="price">100 DA</span></div></div>
+          <div class="item"><div class="line"><span>Chidar</span><span class="dots"></span><span class="price">100 DA</span></div></div>
+          <div class="item"><div class="line"><span>Fumé</span><span class="dots"></span><span class="price">100 DA</span></div></div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="qr"><img src="qr.png" alt="QR code" /></div>
+    <div class="contact">
+      <div class="scan">Scan moi 👉 retrouve-nous en ligne</div>
+      <div class="row-line">📞 0777 35 95 92 &nbsp;•&nbsp; 📍 Google Maps &nbsp;•&nbsp; 🕒 11h–00h &nbsp;•&nbsp; 📅 Ven. 16h–00h</div>
+      <div class="socials"><svg style="height:3mm;vertical-align:middle;margin-right:0.5mm;" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="ig" x1="0" y1="24" x2="24" y2="0"><stop stop-color="#feda75"/><stop offset=".25" stop-color="#fa7e1e"/><stop offset=".5" stop-color="#d62976"/><stop offset=".75" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig)"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" stroke="#fff" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4.5" stroke="#fff" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.5" fill="#fff"/></svg> @lazone_burger &nbsp;•&nbsp; <svg style="height:3mm;vertical-align:middle;margin-right:0.5mm;" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#000"/><path d="M16.8 8.5c-.8-.5-1.3-1.3-1.5-2.2h-2.2v9.4c0 1.2-1 2.1-2.1 2.1-1.2 0-2.1-1-2.1-2.1s1-2.1 2.1-2.1c.2 0 .4 0 .6.1v-2.3c-.2 0-.4 0-.6 0-2.4 0-4.4 2-4.4 4.4s2 4.3 4.4 4.3 4.4-2 4.4-4.3V11c.8.6 1.8.9 2.9.9v-2.3c-.3 0-1.1-.1-1.5-1.1z" fill="#fff"/></svg> @la.zone.burger &nbsp;•&nbsp; <svg style="height:3mm;vertical-align:middle;margin-right:0.5mm;" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#1877F2"/><path d="M16.5 12.5h-3V20h-3v-7.5H8.5v-3h2V7.8c0-2 1.2-3.3 3.2-3.3.9 0 1.8.2 1.8.2v2h-1c-1 0-1.3.6-1.3 1.3v1.5h2.3l-.5 3z" fill="#fff"/></svg> La Zone Burger</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
